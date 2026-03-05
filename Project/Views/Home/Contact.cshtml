@@ -1,0 +1,115 @@
+﻿@{
+    ViewData["Title"] = "Kapcsolat";
+
+    // Aktuális idő lekérése
+    var now = DateTime.Now;
+    var day = now.DayOfWeek;
+    var time = now.TimeOfDay;
+
+    bool isOpen = false;
+
+    // Nyitvatartási logika
+    if (day == DayOfWeek.Saturday)
+    {
+        // Szombat: 07:00 - 12:00
+        if (time >= new TimeSpan(7, 0, 0) && time < new TimeSpan(12, 0, 0))
+        {
+            isOpen = true;
+        }
+    }
+    else if (day >= DayOfWeek.Tuesday && day <= DayOfWeek.Friday)
+    {
+        // Kedd - Péntek: 07:00 - 18:00
+        if (time >= new TimeSpan(7, 0, 0) && time < new TimeSpan(18, 0, 0))
+        {
+            isOpen = true;
+        }
+    }
+    // Hétfő és Vasárnap alapértelmezetten isOpen = false marad
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-danger fw-bold">Kapcsolat & Információk</h1>
+        <p class="lead">Kérdése van? Keressen minket bizalommal!</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="card-title border-bottom pb-2 mb-4 text-primary">
+                        <i class="bi bi-person-lines-fill"></i> Elérhetőségeink
+                    </h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+                            <strong>Cím:</strong> Magyarország, Tarnaszentmária
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-telephone-fill text-success me-2"></i>
+                            <strong>Telefon:</strong> (30) 071 1198
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-envelope-at-fill text-warning me-2"></i>
+                            <strong>Email:</strong> kovacsandi790@@gmail.com
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-facebook text-primary me-2"></i>
+                            <strong>Facebook:</strong>
+                            <a href="https://www.facebook.com/p/Andika-Vegyesboltja-100094756489502/" target="_blank" class="text-decoration-none">
+                                Andika Vegyesboltja
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0 bg-light">
+                <div class="card-body p-4 text-center">
+                    <h3 class="card-title border-bottom pb-2 mb-4 text-dark">
+                        <i class="bi bi-clock-fill"></i> Nyitvatartás
+                    </h3>
+
+                    @* Dinamikus állapotjelző *@
+                    @if (isOpen)
+                    {
+                        <div class="alert alert-success d-inline-block py-2 px-4 mb-4">
+                            <i class="bi bi-door-open-fill"></i> Jelenleg nyitva vagyunk!
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-danger d-inline-block py-2 px-4 mb-4">
+                            <i class="bi bi-door-closed-fill"></i> Jelenleg zárva
+                        </div>
+                    }
+
+                    <div class="d-flex justify-content-center">
+                        <table class="table table-sm table-borderless w-75 text-start">
+                            <tr class="@(day == DayOfWeek.Monday ? "table-warning text-danger" : "")">
+                                <td>Hétfő:</td>
+                                <td class="fw-bold">Zárva</td>
+                            </tr>
+                            <tr class="@(day >= DayOfWeek.Tuesday && day <= DayOfWeek.Friday ? "table-warning text-success" : "")">
+                                <td>Kedd - Péntek:</td>
+                                <td class="fw-bold">07:00 - 18:00</td>
+                            </tr>
+                            <tr class="@(day == DayOfWeek.Saturday ? "table-warning text-success" : "")">
+                                <td>Szombat:</td>
+                                <td class="fw-bold">07:00 - 12:00</td>
+                            </tr>
+                            <tr class="@(day == DayOfWeek.Sunday ? "table-warning text-danger" : "")">
+                                <td>Vasárnap:</td>
+                                <td class="fw-bold">Zárva</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <p class="text-muted small mt-2">* Frissítve: @now.ToString("yyyy.MM.dd. HH:mm")</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

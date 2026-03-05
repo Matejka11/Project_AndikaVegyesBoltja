@@ -1,0 +1,49 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+body {
+    /* Kalocsai minta beállítása háttérnek */
+    background-image: url('/kalocsai_minta.png');
+    background-attachment: fixed; /* Gördítésnél a minta helyben marad */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+    /* Elmosódott réteg (Blur effect) a háttér felett */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.6); /* Fehér áttetszõ réteg, hogy olvasható maradjon a szöveg */
+        backdrop-filter: blur(4px); /* Itt állíthatod az elmosódás erõsségét */
+        z-index: -1;
+    }
+
+/* A tartalom konténere, ami létrehozza a margókat */
+.main-content {
+    background-color: white; /* A fehér háttér kiemeli a tartalmat a mintából */
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 30px;
+    border-radius: 15px; /* Lekerekített sarkok a modern hatásért */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Finom árnyék */
+}

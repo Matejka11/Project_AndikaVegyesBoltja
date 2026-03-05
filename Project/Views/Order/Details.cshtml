@@ -1,0 +1,64 @@
+﻿@model Projectmunka.Models.Order
+
+@{
+    ViewData["Title"] = "Rendelés részletei";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white d-flex justify-content-between">
+            <h4 class="mb-0">Rendelés adatai (#@Model.OrderId)</h4>
+            <span class="badge bg-info text-dark">@Model.OrderStatus</span>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h5 class="border-bottom pb-2">Szállítási cím</h5>
+                    <p class="mb-1"><strong>Név:</strong> @Model.User?.UserName</p>
+                    <p class="mb-1"><strong>Cím:</strong> @Model.PostalCode @Model.City</p>
+                    <p class="mb-1">@Model.ShippingAddress</p>
+                    <p>@Model.Country</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5 class="border-bottom pb-2">Összegzés</h5>
+                    <p class="mb-1">Rendelés dátuma: @Model.OrderDate.ToString("yyyy.MM.dd. HH:mm")</p>
+                    <h3 class="text-primary mt-2">@Model.TotalAmount.ToString("N0") Ft</h3>
+                </div>
+            </div>
+
+            <h5 class="mb-3">Rendelt termékek</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Termék neve</th>
+                            <th class="text-center">Mennyiség</th>
+                            <th class="text-end">Egységár</th>
+                            <th class="text-end">Összesen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td class="text-center">@item.Quantity db</td>
+                                <td class="text-end">@item.UnitPrice.ToString("N0") Ft</td>
+                                <td class="text-end">@((item.UnitPrice * item.Quantity).ToString("N0")) Ft</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-secondary">
+                            <th colspan="3" class="text-end">Végösszeg:</th>
+                            <th class="text-end">@Model.TotalAmount.ToString("N0") Ft</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white text-end">
+            <a asp-action="Index" class="btn btn-secondary">Vissza a listához</a>
+        </div>
+    </div>
+</div>

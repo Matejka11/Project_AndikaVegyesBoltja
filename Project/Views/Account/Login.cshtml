@@ -1,0 +1,164 @@
+﻿@model Projectmunka.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Belépés - Andika Vegyesboltja";
+}
+
+<style>
+    :root {
+        /* VISSZAFOGOTTABB KALOCSAI SZÍNEK */
+        --k-deep-blue: #1c4c8e; /* Mélyebb királykék */
+        --k-forest-green: #1e5e2a; /* Erdőzöld */
+        --k-dark-red: #a81824;
+        --k-muted-pink: #c85a70;
+    }
+
+    body {
+        background-color: #f8f8f8;
+        overflow-x: hidden;
+    }
+
+    /* KÉPEK POZICIONÁLÁSA ÉS TÁNC */
+    .kalocsa-container {
+        position: relative;
+        padding: 60px 0;
+    }
+
+    .kalocsa-img {
+        position: absolute;
+        width: 170px; /* A login kártya kisebb, így a virág is kicsit kisebb */
+        height: auto;
+        z-index: 1;
+        opacity: 0.95;
+        pointer-events: none;
+        filter: drop-shadow(4px 6px 8px rgba(0,0,0,0.08));
+    }
+
+    /* A belépésnél máshogy "táncolnak" a virágok */
+    .pattern-left {
+        top: 15%;
+        left: -110px;
+        transform: rotate(-12deg);
+    }
+
+    .pattern-right {
+        bottom: 15%;
+        right: -110px;
+        transform: rotate(12deg);
+    }
+
+    /* KÁRTYA STÍLUS */
+    .card-kalocsa {
+        border: none;
+        border-radius: 2.5rem !important;
+        background: white;
+        border-top: 8px solid var(--k-deep-blue);
+        z-index: 2;
+    }
+
+    .kalocsa-header {
+        background: linear-gradient(90deg, var(--k-deep-blue), #2c75d8);
+        color: white;
+        border-radius: 2.5rem 2.5rem 0 0;
+        padding: 1.8rem;
+        text-align: center;
+    }
+
+    .kalocsa-btn {
+        background: linear-gradient(45deg, var(--k-deep-blue), #2c75d8);
+        border: none;
+        color: white;
+        font-weight: 800;
+        padding: 14px 30px;
+        border-radius: 50px;
+        transition: 0.3s;
+        box-shadow: 0 4px 12px rgba(28, 76, 142, 0.2);
+    }
+
+        .kalocsa-btn:hover {
+            transform: scale(1.03);
+            color: white;
+            filter: brightness(1.1);
+        }
+
+    .form-control {
+        border-radius: 15px;
+        border: 1px solid #ddd;
+        padding: 12px 18px;
+    }
+
+        .form-control:focus {
+            border-color: var(--k-deep-blue);
+            box-shadow: 0 0 0 0.25rem rgba(28, 76, 142, 0.1);
+        }
+
+    /* Kisebb box a loginhoz */
+    .login-box {
+        max-width: 450px;
+    }
+
+    /* RESPONSIVE: Mobilnézetben elrejtjük a virágokat */
+
+</style>
+
+<div class="container kalocsa-container">
+    <div class="row justify-content-center">
+        <div class="col-12 login-box position-relative">
+
+            <img src="~/images/kalocsa_left.jpg" class="kalocsa-img pattern-left" alt="bal minta" />
+            <img src="~/images/kalocsa_right.jpg" class="kalocsa-img pattern-right" alt="jobb minta" />
+
+            <div class="card shadow-lg card-kalocsa">
+                <div class="kalocsa-header">
+                    <h2 class="fw-bold mb-0">Bejelentkezés</h2>
+                    <p class="mb-0 small text-uppercase tracking-wider">Üdvözöljük újra!</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Login" asp-controller="Account" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-bold text-muted">E-mail cím</label>
+                            <input asp-for="Email" class="form-control" placeholder="pelda@email.hu" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-bold text-muted">Jelszó</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="********" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4 form-check">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label text-muted">Emlékezz rám</label>
+                        </div>
+
+                        <div class="d-grid gap-3">
+                            <button type="submit" class="kalocsa-btn btn-lg w-100">
+                                BELÉPÉS
+                            </button>
+
+                            <a asp-action="Register" class="btn btn-outline-secondary rounded-pill">
+                                Nincs még fiókom
+                            </a>
+                        </div>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <div class="text-center">
+                        <a asp-controller="Home" asp-action="Index" class="text-dark fw-bold small" style="text-decoration: none;">
+                            ← Vissza a főoldalra
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

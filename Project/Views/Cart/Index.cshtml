@@ -1,0 +1,91 @@
+﻿@model Projectmunka.Models.Cart
+
+@{
+    ViewData["Title"] = "Kosaram - Andika Vegyesboltja";
+}
+
+<div class="container mt-4">
+    <h2 class="text-danger border-bottom pb-2"><i class="bi bi-cart-fill"></i> Kosár tartalma</h2>
+
+    @if (Model.CartItems == null || !Model.CartItems.Any())
+    {
+        <div class="alert alert-info">A kosarad még üres.</div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-success">Vissza a boltba</a>
+    }
+    else
+    {
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Termék</th>
+                    <th>Fajta</th>
+                    <th>Súly</th>
+                    <th>Mennyiség</th>
+                    <th>Egységár</th>
+                    <th>Összesen</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.CartItems)
+                {
+                    <tr>
+                        <td><strong>@item.Product.Name</strong></td>
+                        <td><span class="badge bg-secondary">@item.Product.Type</span></td>
+                        <td>@item.Product.Weight kg</td>
+                        <td>@item.Quantity db</td>
+                        <td>@item.UnitPrice.ToString("C0")</td>
+                        <td>@((item.UnitPrice * item.Quantity).ToString("C0"))</td>
+                        <td>
+                            <form asp-action="RemoveFromCart" method="post">
+                                <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Törlés</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-active">
+                    <td colspan="5" class="text-end"><strong>Végösszeg:</strong></td>
+                    <td colspan="2"><strong>@Model.CartItems.Sum(x => x.UnitPrice * x.Quantity).ToString("C0")</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="card shadow-sm mt-5">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Rendelés véglegesítése</h5>
+            </div>
+            <div class="card-body">
+                <form asp-controller="Order" asp-action="Create" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Irányítószám</label>
+                            <input name="PostalCode" class="form-control" required placeholder="1234" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Város</label>
+                            <input name="City" class="form-control" required placeholder="Budapest" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Szállítási cím (utca, házszám)</label>
+                        <input name="ShippingAddress" class="form-control" required placeholder="Kossuth utca 1." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Ország</label>
+                        <input name="Country" class="form-control" value="Magyarország" required />
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Vásárlás folytatása</a>
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="bi bi-check-circle"></i> Rendelés leadása
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>

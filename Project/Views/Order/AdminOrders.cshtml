@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Projectmunka.Models.Order>
+<table class="table">
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>#@item.OrderId</td>
+            <td>@item.User.Email</td>
+            <td>
+                @if (item.OrderStatus == "Pending")
+                {
+                    <span class="badge bg-warning">Függőben</span>
+                }
+                else if (item.OrderStatus == "Shipped")
+                {
+
+                    <span class="badge bg-success">Kiszállítva</span>
+                }
+                else
+                {
+
+                    <span class="badge bg-danger">Törölve</span>
+                }
+            </td>
+        </tr>
+    }
+</table>
