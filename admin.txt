@@ -1,3 +1,3 @@
-swagger kezelő felulet - rendelesek kezelese, áruk addolása, törlése módosítása 
-image megoldás működésének megoldása  
-nap változtatás datetimehoz kötve
+Kategoria szerint csoportosítás, ár szerint való csoportosítás
+Search Bar - stringek alapján való keresés a termékek közt
+
