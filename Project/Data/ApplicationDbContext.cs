@@ -24,7 +24,6 @@ namespace Projectmunka.Data
             base.OnModelCreating(builder);
 
             // 1. Kategóriák feltöltése (Seed)
-            // 1. Kategóriák feltöltése (Seed)
             builder.Entity<Category>().HasData(
                 new Category { CategoryId = 1, Name = "Tejtermékek" },
                 new Category { CategoryId = 2, Name = "Húsáruk" },
@@ -39,17 +38,17 @@ namespace Projectmunka.Data
 
             // 2. Termékek feltöltése (Seed)
             builder.Entity<Product>().HasData(
-    // --- TISZTÁLKODÁS ÉS KOZMETIKA (CategoryId = 4) ---
-    new Product
-    {
-        ProductId = 10,
-        Name = "Kallos Sampon 1L",
-        Type = "Sampon",
-        Price = 1550m,
-        Weight = 1.0,
-        CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
-    },
+     // --- TISZTÁLKODÁS ÉS KOZMETIKA (CategoryId = 4) ---
+     new Product
+     {
+         ProductId = 10,
+         Name = "Kallos Sampon 1L",
+         Type = "Sampon",
+         Price = 1550m,
+         Weight = 1.0,
+         CategoryId = 4,
+         ImageUrl = "/images/kallos.jpg"
+     },
     new Product
     {
         ProductId = 11,
@@ -88,7 +87,7 @@ namespace Projectmunka.Data
         Price = 1499m,
         Weight = 1.0,
         CategoryId = 4,
-        ImageUrl = "/images/wu2.jpg"
+        ImageUrl = "/images/Wu2.jpg"
     },
     new Product
     {
@@ -98,7 +97,7 @@ namespace Projectmunka.Data
         Price = 599m,
         Weight = 0.075,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/signal75.jpg"
     },
     new Product
     {
@@ -108,7 +107,7 @@ namespace Projectmunka.Data
         Price = 1399m,
         Weight = 0.48,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/Schauma480ml.jpg"
     },
     new Product
     {
@@ -118,7 +117,7 @@ namespace Projectmunka.Data
         Price = 1485m,
         Weight = 0.15,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/OldSpiceWhiteWater150.jpg"
     },
     new Product
     {
@@ -128,7 +127,7 @@ namespace Projectmunka.Data
         Price = 1399m,
         Weight = 0.15,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/AxeDeo150ml.jpg"
     },
     new Product
     {
@@ -138,7 +137,7 @@ namespace Projectmunka.Data
         Price = 520m,
         Weight = 0.15,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = ""
     },
     new Product
     {
@@ -148,7 +147,7 @@ namespace Projectmunka.Data
         Price = 975m,
         Weight = 0.4,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/BabaKrémtusf400ml.jpg"
     },
     new Product
     {
@@ -158,7 +157,7 @@ namespace Projectmunka.Data
         Price = 1490m,
         Weight = 0.45,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/DoveTusf450mlű.jpg"
     },
     new Product
     {
@@ -168,7 +167,7 @@ namespace Projectmunka.Data
         Price = 1050m,
         Weight = 0.5,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/DoveFolyekon500ml.jpg"
     },
     new Product
     {
@@ -178,7 +177,7 @@ namespace Projectmunka.Data
         Price = 389m,
         Weight = 0.09,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/BabaSzappan90.jpg"
     },
     new Product
     {
@@ -188,7 +187,7 @@ namespace Projectmunka.Data
         Price = 1299m,
         Weight = 0.1,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/GilletteBlue3.jpg"
     },
     new Product
     {
@@ -198,7 +197,7 @@ namespace Projectmunka.Data
         Price = 1150m,
         Weight = 0.25,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/GilletteBorotvahab250ml.jpg"
     },
     new Product
     {
@@ -208,7 +207,7 @@ namespace Projectmunka.Data
         Price = 450m,
         Weight = 0.3,
         CategoryId = 4,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/AquellaTorl.jpg"
     },
 
     // --- ALKOHOL (CategoryId = 6) ---
@@ -220,7 +219,7 @@ namespace Projectmunka.Data
         Price = 389m,
         Weight = 0.5,
         CategoryId = 6,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/BorsodiSor.jpg"
     },
     new Product
     {
@@ -230,7 +229,7 @@ namespace Projectmunka.Data
         Price = 2890m,
         Weight = 0.2,
         CategoryId = 6,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/Unicum0.2L.jpg"
     },
     new Product
     {
@@ -240,7 +239,7 @@ namespace Projectmunka.Data
         Price = 399m,
         Weight = 0.5,
         CategoryId = 6,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/AranyAszok0,5.jpg"
     },
     new Product
     {
@@ -250,7 +249,7 @@ namespace Projectmunka.Data
         Price = 469m,
         Weight = 0.5,
         CategoryId = 6,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/HeinekenSor0,5.jpg"
     },
     new Product
     {
@@ -260,7 +259,7 @@ namespace Projectmunka.Data
         Price = 1800m,
         Weight = 0.75,
         CategoryId = 6,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/TorleyClassic750.jpg"
     },
     new Product
     {
@@ -270,7 +269,7 @@ namespace Projectmunka.Data
         Price = 1499m,
         Weight = 0.2,
         CategoryId = 6,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/RoyalVodka0,2.jpg"
     },
     new Product
     {
@@ -280,7 +279,7 @@ namespace Projectmunka.Data
         Price = 499m,
         Weight = 0.33,
         CategoryId = 6,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/SomersbyApple0,33.jpg"
     },
 
     // --- ÜDÍTŐ ÉS ENERGIAITAL (CategoryId = 7) ---
@@ -292,7 +291,7 @@ namespace Projectmunka.Data
         Price = 689m,
         Weight = 1.75,
         CategoryId = 7,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/CocaCola75.jpg"
     },
     new Product
     {
@@ -302,7 +301,7 @@ namespace Projectmunka.Data
         Price = 299m,
         Weight = 0.25,
         CategoryId = 7,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/HellClassic.jpg"
     },
     new Product
     {
@@ -312,7 +311,7 @@ namespace Projectmunka.Data
         Price = 345m,
         Weight = 0.25,
         CategoryId = 7,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/BurnEnergy.jpg"
     },
     new Product
     {
@@ -322,7 +321,7 @@ namespace Projectmunka.Data
         Price = 589m,
         Weight = 0.5,
         CategoryId = 7,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/MonsterClassic.jpg"
     },
     new Product
     {
@@ -332,7 +331,7 @@ namespace Projectmunka.Data
         Price = 299m,
         Weight = 0.25,
         CategoryId = 7,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/TopJoy250.jpg"
     },
     new Product
     {
@@ -342,7 +341,7 @@ namespace Projectmunka.Data
         Price = 159m,
         Weight = 1.5,
         CategoryId = 7,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "MizseAsvanyViz.jpg"
     },
     new Product
     {
@@ -352,7 +351,7 @@ namespace Projectmunka.Data
         Price = 679m,
         Weight = 2.0,
         CategoryId = 7,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/PepsiCola2L.jpg"
     },
 
     // --- ÉDESSÉG ÉS RÁGCSÁLNIVALÓ (CategoryId = 8) ---
@@ -364,7 +363,7 @@ namespace Projectmunka.Data
         Price = 189m,
         Weight = 0.045,
         CategoryId = 8,
-        ImageUrl = "/ images / kallos.jpg"
+        ImageUrl = "/images/NogradiSosRopi.jpg"
     },
     new Product
     {
@@ -374,7 +373,7 @@ namespace Projectmunka.Data
         Price = 489m,
         Weight = 0.06,
         CategoryId = 8,
-        ImageUrl = ""
+        ImageUrl = "/images/LaysChipsSos.jpg"
     },
     new Product
     {
@@ -384,7 +383,7 @@ namespace Projectmunka.Data
         Price = 189m,
         Weight = 0.025,
         CategoryId = 8,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/Knoppers.jpg"
     },
 
     // --- KONZERV ÉS ALAPANYAG (CategoryId = 9) ---
@@ -396,7 +395,7 @@ namespace Projectmunka.Data
         Price = 1599m,
         Weight = 1.0,
         CategoryId = 9,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/UniverMustar1kg.jpg"
     },
     new Product
     {
@@ -406,7 +405,7 @@ namespace Projectmunka.Data
         Price = 190m,
         Weight = 0.062,
         CategoryId = 9,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/GlobusSertesMajkrem.jpg"
     },
     new Product
     {
@@ -416,7 +415,7 @@ namespace Projectmunka.Data
         Price = 1465m,
         Weight = 0.4,
         CategoryId = 9,
-        ImageUrl = "/images/kallos.jpg"
+        ImageUrl = "/images/BensOriginalSzosz.jpg"
     }
 );
             // Ár oszlop típusának kényszerítése az adatbázisban
