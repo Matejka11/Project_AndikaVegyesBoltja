@@ -135,7 +135,7 @@
                             <div class="col-12">
                                 <label asp-for="PhoneNumber" class="form-label fw-bold text-muted">Telefonszám</label>
                                 <input asp-for="PhoneNumber" class="form-control" placeholder="+36 30 123 4567" />
-                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                                <span asp-validation-for="PhoneNumber" class="text-danger small" typeof="tel"></span>
                             </div>
                             <div class="col-md-4">
                                 <label asp-for="ZipCode" class="form-label fw-bold text-muted">Irányítószám</label>
