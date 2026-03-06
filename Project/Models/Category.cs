@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace Projectmunka.Models // <--- EZT ELLENŐRIZD! Pontosan ez legyen!
+namespace Projectmunka.Models 
 {
-    public class Category // <--- A 'public' kulcsszó kötelező!
+    public class Category 
     {
         [Key]
         public int CategoryId { get; set; }
