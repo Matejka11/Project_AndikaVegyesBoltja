@@ -1,3 +1,17 @@
-Kategoria szerint csoportosítás, ár szerint való csoportosítás
-Search Bar - stringek alapján való keresés a termékek közt
+Regisztrált felhasználok - 
+   admin regisztráltság:
+	czikoramate307@gmail.com 
+	Matejka01!
+   alap regisztráltság
+	kovacsandi790@gmail.com
+	Matejka01!
+
+IF THE PROGRAM DOESN'T START 
+----------------------------
+delete Migrations map, and the sql database entirely
+setup guide: 
+	Tools-NugGet PackageManager - NuGet Package Manager Console 
+	Add-Migration Initial Create 
+	update-database
+
 
